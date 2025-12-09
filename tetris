@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모바일 통합 테트리스</title>
+    
+    <style>
+        body {
+            display: flex;
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+            margin: 0;
+            background: #2c3e50; 
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        #game-container {
+            display: flex;
+            flex-direction: column; /* 세로로 배치 */
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        /* 게임 보드 스타일 */
+        #game-board {
+            /* JavaScript가 10x20 격자를 채울 준비 */
+            display: grid;
+            grid-template-rows: repeat(20, 1fr); 
+            grid-template-columns: repeat(10, 1fr);
+            width: 250px; 
+            height: 500px; 
+            border: 5px solid #bdc3c7;
+            background: #1c2833;
+        }
+
+        .cell {
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            border: 1px solid #34495e; 
+        }
+
+        /* 블록 색상 예시 */
+        .I { 
+            background-color: #3498db; 
+            border: 1px solid #2980b9; 
+        } 
+
+        /* 모바일 컨트롤 버튼 스타일 */
+        #controls {
+            display: flex;
+            justify-content: space-around;
+            width: 300px;
+            padding: 10px 0;
+        }
+
+        #controls button {
+            padding: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-board"></div> 
+        
+        <div id="side-panel">
+            <p>Score: <span id="score">0</span></p>
+            <button id="start-button">Start/Restart Game</button>
+        </div>
+    </div>
+
+    <div id="controls">
+        <button id="left-btn">◀ Left</button>
+        <button id="rotate-btn">🔁 Rotate</button>
+        <button id="right-btn">▶ Right</button>
+        <button id="down-btn">⬇ Drop</button>
+    </div>
+
+    <script>
+        const BOARD_WIDTH = 10;
+        const BOARD_HEIGHT = 20;
+        const boardElement = document.getElementById('game-board');
+        const scoreElement = document.getElementById('score');
+        let score = 0;
+
+        // --- 1. 보드 초기화 및 생성 ---
+        function initializeBoard() {
+            boardElement.innerHTML = '';
+            for (let r = 0; r < BOARD_HEIGHT; r++) {
+                for (let c = 0; c < BOARD_WIDTH; c++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('cell');
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+                    boardElement.appendChild(cell);
+                }
+            }
+        }
+
+        // --- 2. 초기 블록 표시 (예시) ---
+        function drawInitialPiece() {
+            // I 블록 (파란색)을 보드 중앙 상단에 표시
+            const startRow = 1;
+            const startCol = 3;
+            
+            for (let i = 0; i < 4; i++) {
+                // 셀을 찾아서 'I' 클래스를 추가
+                const cell = document.querySelector(`.cell[data-row="${startRow}"][data-col="${startCol + i}"]`);
+                if (cell) {
+                    cell.classList.add('I'); 
+                }
+            }
+        }
+
+        // --- 3. 게임 시작 함수 ---
+        function startGame() {
+            score = 0;
+            scoreElement.textContent = score;
+            initializeBoard(); // 보드를 깨끗하게 다시 만듭니다.
+            drawInitialPiece(); // 초기 블록을 하나 그립니다.
+            alert("게임 시작! (실제 이동 로직은 추가해야 합니다)");
+            console.log("게임 시작!");
+        }
+
+        // --- 4. 모바일 컨트롤 이벤트 리스너 연결 ---
+
+        document.getElementById('start-button').addEventListener('click', startGame);
+
+        // 버튼을 누를 때마다 경고창을 띄우고 콘솔에 출력합니다.
+        document.getElementById('left-btn').addEventListener('click', () => {
+            alert('
